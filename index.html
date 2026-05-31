@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product preview card component</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --test-border-1: 1px solid black;
+        --radius: 7px;
+        --radius-2: 10px;
+        --font-family-1: Montserrat, "sans-serif";
+        --font-family-2: Fraunces, "sans-serif";
+        --color-1: hsl(158, 36%, 37%);
+        --color-2: hsl(228, 12%, 48%);
+      }
+
+      body {
+        background-color: hsl(30, 38%, 92%);
+      }
+
+      .flex-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .component-container {
+        /* border: var(--test-border-1); */
+        height: 40rem;
+        width: 19rem;
+        border-radius: var(--radius);
+        display: flex;
+        flex-flow: column nowrap;
+      }
+
+      .image-container {
+        background: url(images/image-product-mobile.jpg) no-repeat center;
+        background-size: 100% 100%;
+        border-radius: var(--radius) var(--radius) 0 0;
+        width: 100%;
+        flex: 45%;
+      }
+
+      .content-container {
+        background-color: hsl(0, 0%, 100%);
+        border-radius: 0 0 var(--radius) var(--radius);
+        width: 100%;
+        height: 10%;
+        flex: 55%;
+        display: flex;
+        flex-flow: column nowrap;
+        padding: 1.5rem;
+      }
+
+      .name {
+        /* background-color: red; */
+        font-family: var(--font-family-1);
+        flex: 10%;
+        font-size: 0.6rem;
+        font-weight: 500;
+        color: var(--color-2);
+      }
+
+      .title {
+        /* background-color: rebeccapurple; */
+        font-family: var(--font-family-2);
+        flex: 20%;
+        font-size: 1.7rem;
+        line-height: 1.6rem;
+        color: hsl(212, 21%, 14%);
+      }
+
+      .description {
+        /* background-color: cadetblue; */
+        font-family: var(--font-family-1);
+        flex: 30%;
+        font-size: 0.77rem;
+        font-weight: 500;
+        color: var(--color-2);
+        display: flex;
+        align-items: center;
+        line-height: 1.2rem;
+      }
+
+      .price {
+        /* background-color: cornflowerblue; */
+        font-family: var(--font-family-2);
+        flex: 20%;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--color-1);
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+      }
+
+      .actual-price {
+        color: var(--color-2);
+        margin: 0 1rem;
+        text-decoration: line-through;
+        font-size: 0.7rem;
+        align-self: center;
+        font-weight: 500;
+      }
+
+      .purchase-button {
+        /* background-color: burlywood; */
+        font-family: var(--font-family-1);
+        flex: 20%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .purchase-button button {
+        width: 100%;
+        height: 3rem;
+        border-radius: var(--radius);
+        border: none;
+        background-color: var(--color-1);
+        color: hsl(0, 0%, 100%);
+        font-weight: 700;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .purchase-button button::before {
+        content: "";
+        width: 1rem;
+        height: 1rem;
+        background: url(images/icon-cart.svg) no-repeat center;
+        background-size: contain;
+      }
+
+      .purchase-button button:hover {
+        cursor: pointer;
+        background-color: hsl(158, 42%, 18%);
+      }
+
+      @media (min-width: 1024px) {
+        .component-container {
+          /* border: var(--test-border-1); */
+          height: 30rem;
+          width: 40rem;
+          border-radius: var(--radius);
+          display: flex;
+          flex-flow: row nowrap;
+        }
+
+        .image-container {
+          background: url(images/image-product-desktop.jpg) no-repeat center;
+          background-size: 100% 100%;
+          border-radius: var(--radius-2) 0 0 var(--radius-2);
+          width: 100%;
+          flex: 50%;
+        }
+
+        .content-container {
+          background-color: hsl(0, 0%, 100%);
+          border-radius: 0 var(--radius-2) var(--radius-2) 0;
+          width: 100%;
+          height: 100%;
+          flex: 50%;
+          display: flex;
+          flex-flow: column nowrap;
+          padding: 2rem;
+        }
+
+        .name {
+          /* background-color: red; */
+          font-family: var(--font-family-1);
+          flex: 10%;
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: var(--color-2);
+        }
+
+        .title {
+          /* background-color: rebeccapurple; */
+          font-family: var(--font-family-2);
+          flex: 30%;
+          font-size: 2.2rem;
+          line-height: 2.2rem;
+          color: hsl(212, 21%, 14%);
+        }
+
+        .description {
+          /* background-color: cadetblue; */
+          font-family: var(--font-family-1);
+          flex: 25%;
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: var(--color-2);
+          display: flex;
+          align-items: center;
+          line-height: 1.2rem;
+        }
+
+        .price {
+          /* background-color: cornflowerblue; */
+          font-family: var(--font-family-2);
+          flex: 15%;
+          font-size: 2.2rem;
+          font-weight: 700;
+          color: var(--color-1);
+          display: flex;
+          flex-flow: row nowrap;
+          align-items: center;
+        }
+
+        .actual-price {
+          color: var(--color-2);
+          margin: 0 1rem;
+          text-decoration: line-through;
+          font-size: 0.9rem;
+          align-self: center;
+          font-weight: 500;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex-container">
+      <div class="component-container">
+        <div class="image-container"></div>
+        <div class="content-container">
+          <div class="name">
+            <h3>P E R F U M E</h3>
+          </div>
+          <div class="title">
+            <h4>Gabrielle Essence Eau De Parfume</h4>
+          </div>
+          <div class="description">
+            <p>
+              A floral, solar and voluptuous interpretation composed by Olivier
+              Polge, Perfumer-Creator for the House of CHANEL.
+            </p>
+          </div>
+          <div class="price">
+            <p class="discounted-price">$149.99</p>
+            <p class="actual-price">$169.99</p>
+          </div>
+          <div class="purchase-button">
+            <button type="submit">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
